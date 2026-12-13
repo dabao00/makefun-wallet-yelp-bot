@@ -8,8 +8,11 @@ const ENTRY =
 if (ENTRY.length > 199) {
   throw new Error(`entry too long: ${ENTRY.length} chars (max 199)`);
 }
-if (ENTRY.includes("\n")) {
+if (ENTRY.includes("\n") || ENTRY.includes("\t")) {
   throw new Error("entry must be a single line");
+}
+if (ENTRY !== ENTRY.trim() || ENTRY.length === 0) {
+  throw new Error("entry must be non-empty with no leading/trailing whitespace");
 }
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
